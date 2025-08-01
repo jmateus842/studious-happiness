@@ -1,0 +1,94 @@
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron p-5 rounded fade-in">
+            <h1 class="display-4">Bienvenido al Sistema de Suscriptores</h1>
+            <p class="lead">Gestiona tus suscriptores e intereses de manera eficiente con esta aplicación CRUD completa.</p>
+            <hr class="my-4">
+            <p>Esta aplicación te permite crear, leer, actualizar y eliminar suscriptores, así como gestionar sus intereses de manera organizada.</p>
+            <a class="btn btn-primary btn-lg" href="/suscriptores" role="button">
+                <i class="fas fa-rocket me-2"></i>Comenzar
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Funcionalidades Principales</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Crear y gestionar suscriptores</li>
+                    <li class="list-group-item">Asignar intereses a suscriptores</li>
+                    <li class="list-group-item">Buscar suscriptores por fecha</li>
+                    <li class="list-group-item">Ver estadisticas del sistema</li>
+                    <li class="list-group-item">Interfaz moderna con Bootstrap</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Acciones Rapidas</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="/suscriptores/nuevo" class="btn btn-success">
+                        <i class="fas fa-user-plus me-2"></i>Crear Nuevo Suscriptor
+                    </a>
+                    <a href="/suscriptores" class="btn btn-primary">
+                        <i class="fas fa-users me-2"></i>Ver Todos los Suscriptores
+                    </a>
+                    <a href="/intereses" class="btn btn-warning">
+                        <i class="fas fa-tags me-2"></i>Gestionar Intereses
+                    </a>
+                    <a href="/suscriptores/buscar" class="btn btn-outline-primary">
+                        <i class="fas fa-search me-2"></i>Buscar por Fecha
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Informacion del Sistema</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <div class="stats-card">
+                            <h3 class="mb-0"><%= typeof totalSuscriptores !== 'undefined' ? totalSuscriptores : '0' %></h3>
+                            <p class="mb-0">Suscriptores</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="stats-card success">
+                            <h3 class="mb-0"><%= typeof totalIntereses !== 'undefined' ? totalIntereses : '10' %></h3>
+                            <p class="mb-0">Intereses</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="stats-card warning">
+                            <h3 class="mb-0"><%= typeof totalAsignaciones !== 'undefined' ? totalAsignaciones : '9' %></h3>
+                            <p class="mb-0">Asignaciones</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="stats-card danger">
+                            <h3 class="mb-0">v1.0.0</h3>
+                            <p class="mb-0">Versión</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

@@ -1,0 +1,141 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 mb-0">Detalles del Suscriptor</h1>
+                <div>
+                    <a href="/suscriptores/<%= suscriptor.id %>/editar" class="btn btn-warning">
+                        <i class="fas fa-edit"></i> Editar
+                    </a>
+                    <a href="/suscriptores" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Volver a la Lista
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Informacion Personal</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <dl class="row">
+                                        <dt class="col-sm-4">ID:</dt>
+                                        <dd class="col-sm-8"><%= suscriptor.id %></dd>
+                                        
+                                        <dt class="col-sm-4">Nombre:</dt>
+                                        <dd class="col-sm-8"><%= suscriptor.nombre %></dd>
+                                    </dl>
+                                </div>
+                                <div class="col-md-6">
+                                    <dl class="row">
+                                        <dt class="col-sm-4">Email:</dt>
+                                        <dd class="col-sm-8">
+                                            <a href="mailto:<%= suscriptor.email %>"><%= suscriptor.email %></a>
+                                        </dd>
+                                        
+                                        <dt class="col-sm-4">Fecha de Registro:</dt>
+                                        <dd class="col-sm-8">
+                                            <%= new Date(suscriptor.fecha_registro).toLocaleDateString('es-ES', {
+                                                year: 'numeric',
+                                                month: 'long',
+                                                day: 'numeric'
+                                            }) %>
+                                        </dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Acciones Rapidas</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a href="/suscriptores/<%= suscriptor.id %>/editar" class="btn btn-warning">
+                                    <i class="fas fa-edit"></i> Editar Suscriptor
+                                </a>
+                                <button type="button" 
+                                        class="btn btn-danger"
+                                        onclick="confirmarEliminacion(<%= suscriptor.id %>, '<%= suscriptor.nombre %>')">
+                                    <i class="fas fa-trash"></i> Eliminar Suscriptor
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Intereses Asignados</h5>
+                        </div>
+                        <div class="card-body">
+                            <% if (intereses && intereses.length > 0) { %>
+                                <div class="row">
+                                    <% intereses.forEach(interes => { %>
+                                        <div class="col-md-3 mb-2">
+                                            <span class="badge bg-primary fs-6">
+                                                <i class="fas fa-tag"></i> <%= interes.descripcion %>
+                                            </span>
+                                        </div>
+                                    <% }); %>
+                                </div>
+                            <% } else { %>
+                                <div class="text-center py-3">
+                                    <i class="fas fa-tags fa-2x text-muted mb-2"></i>
+                                    <p class="text-muted mb-0">Este suscriptor no tiene intereses asignados</p>
+                                    <a href="/suscriptores/<%= suscriptor.id %>/editar" class="btn btn-sm btn-outline-primary mt-2">
+                                        <i class="fas fa-plus"></i> Asignar Intereses
+                                    </a>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de confirmacion para eliminar -->
+<div class="modal fade" id="modalConfirmacion" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirmar Eliminacion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>¿Estas seguro de que deseas eliminar al suscriptor <strong id="nombreSuscriptor"></strong>?</p>
+                <p class="text-danger"><small>Esta accion no se puede deshacer.</small></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form id="formEliminar" method="POST" style="display: inline;">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmarEliminacion(id, nombre) {
+    document.getElementById('nombreSuscriptor').textContent = nombre;
+    document.getElementById('formEliminar').action = `/suscriptores/${id}`;
+    
+    const modal = new bootstrap.Modal(document.getElementById('modalConfirmacion'));
+    modal.show();
+}
+</script> 

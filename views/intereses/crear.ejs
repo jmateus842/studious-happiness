@@ -1,0 +1,55 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 mb-0">Crear Nuevo Interes</h1>
+                <a href="/intereses" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Volver a la Lista
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Informacion del Interes</h5>
+                </div>
+                <div class="card-body">
+                    <form action="/intereses" method="POST" id="formInteres">
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label">Descripcion *</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="descripcion" 
+                                   name="descripcion" 
+                                   required 
+                                   maxlength="100"
+                                   placeholder="Ingrese la descripcion del interes">
+                            <div class="invalid-feedback">
+                                La descripcion es requerida
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="/intereses" class="btn btn-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Guardar Interes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('formInteres').addEventListener('submit', function(e) {
+    const descripcion = document.getElementById('descripcion').value.trim();
+
+    if (!descripcion) {
+        document.getElementById('descripcion').classList.add('is-invalid');
+        e.preventDefault();
+    } else {
+        document.getElementById('descripcion').classList.remove('is-invalid');
+    }
+});
+</script> 
